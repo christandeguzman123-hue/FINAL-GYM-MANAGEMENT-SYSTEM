@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Microsoft ResX File, format version 2.0 -->
+  <!-- This file contains Windows Forms resources that can be serialized. -->
+  <metadata name="$this.TrayHeight" type="System.ComponentModel.Design.PropertyDescriptor, System.ComponentModel.TypeDescriptionProvider, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>0</value>
+  </metadata>
+</root>

@@ -1,0 +1,221 @@
+﻿namespace Gym_Management_System
+{
+    partial class Form1
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        private Label lblGymTitle;
+        private Label lblSubtitle;
+        private Label lblEmail;
+        private TextBox txtEmail;
+        private Label lblPassword;
+        private TextBox txtPassword;
+        private Label lblLoginAs;
+        private Button btnMember;
+        private Button btnAdmin;
+        private Button btnSignIn;
+        private PictureBox pictureBoxLogo;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            lblGymTitle = new Label();
+            lblSubtitle = new Label();
+            lblEmail = new Label();
+            txtEmail = new TextBox();
+            lblPassword = new Label();
+            txtPassword = new TextBox();
+            lblLoginAs = new Label();
+            btnMember = new Button();
+            btnAdmin = new Button();
+            btnSignIn = new Button();
+            pictureBoxLogo = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
+            SuspendLayout();
+
+            // pictureBoxLogo
+            pictureBoxLogo.BackColor = Color.White;
+            pictureBoxLogo.Location = new Point(161, 20);
+            pictureBoxLogo.Name = "pictureBoxLogo";
+            pictureBoxLogo.Size = new Size(70, 70);
+            pictureBoxLogo.TabIndex = 0;
+            pictureBoxLogo.TabStop = false;
+            // Create a circular logo with initials
+            Bitmap logoBitmap = new Bitmap(70, 70);
+            using (Graphics g = Graphics.FromImage(logoBitmap))
+            {
+                g.Clear(Color.White);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (Brush brush = new SolidBrush(Color.FromArgb(102, 51, 153))) // Purple
+                {
+                    g.FillEllipse(brush, 0, 0, 70, 70);
+                }
+                using (Font font = new Font("Arial", 20, FontStyle.Bold))
+                using (Brush textBrush = new SolidBrush(Color.White))
+                {
+                    StringFormat sf = new StringFormat();
+                    sf.Alignment = StringAlignment.Center;
+                    sf.LineAlignment = StringAlignment.Center;
+                    g.DrawString("GMS", font, textBrush, new RectangleF(0, 0, 70, 70), sf);
+                }
+            }
+            pictureBoxLogo.Image = logoBitmap;
+
+            // lblGymTitle
+            lblGymTitle.AutoSize = true;
+            lblGymTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            lblGymTitle.ForeColor = Color.FromArgb(40, 40, 40);
+            lblGymTitle.Location = new Point(55, 100);
+            lblGymTitle.Name = "lblGymTitle";
+            lblGymTitle.Size = new Size(283, 32);
+            lblGymTitle.TabIndex = 1;
+            lblGymTitle.Text = "Gym Management System";
+            lblGymTitle.TextAlign = ContentAlignment.TopCenter;
+
+            // lblSubtitle
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.Font = new Font("Segoe UI", 10F);
+            lblSubtitle.ForeColor = Color.FromArgb(150, 150, 150);
+            lblSubtitle.Location = new Point(135, 135);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(123, 19);
+            lblSubtitle.TabIndex = 2;
+            lblSubtitle.Text = "Sign in to continue";
+
+            // lblEmail
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new Font("Segoe UI", 9F);
+            lblEmail.ForeColor = Color.FromArgb(40, 40, 40);
+            lblEmail.Location = new Point(28, 165);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(39, 15);
+            lblEmail.TabIndex = 3;
+            lblEmail.Text = "Email";
+
+            // txtEmail
+            txtEmail.Font = new Font("Segoe UI", 10F);
+            txtEmail.Location = new Point(28, 183);
+            txtEmail.Name = "txtEmail";
+            txtEmail.PlaceholderText = "user@gym.com";
+            txtEmail.Size = new Size(337, 27);
+            txtEmail.TabIndex = 4;
+            txtEmail.BorderStyle = BorderStyle.FixedSingle;
+
+            // lblPassword
+            lblPassword.AutoSize = true;
+            lblPassword.Font = new Font("Segoe UI", 9F);
+            lblPassword.ForeColor = Color.FromArgb(40, 40, 40);
+            lblPassword.Location = new Point(28, 220);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(57, 15);
+            lblPassword.TabIndex = 5;
+            lblPassword.Text = "Password";
+
+            // txtPassword
+            txtPassword.Font = new Font("Segoe UI", 10F);
+            txtPassword.Location = new Point(28, 238);
+            txtPassword.Name = "txtPassword";
+            txtPassword.PlaceholderText = "••••••••";
+            txtPassword.Size = new Size(337, 27);
+            txtPassword.TabIndex = 6;
+            txtPassword.UseSystemPasswordChar = true;
+            txtPassword.BorderStyle = BorderStyle.FixedSingle;
+
+            // lblLoginAs
+            lblLoginAs.AutoSize = true;
+            lblLoginAs.Font = new Font("Segoe UI", 9F);
+            lblLoginAs.ForeColor = Color.FromArgb(40, 40, 40);
+            lblLoginAs.Location = new Point(28, 275);
+            lblLoginAs.Name = "lblLoginAs";
+            lblLoginAs.Size = new Size(51, 15);
+            lblLoginAs.TabIndex = 7;
+            lblLoginAs.Text = "Login as";
+
+            // btnMember
+            btnMember.BackColor = Color.White;
+            btnMember.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnMember.ForeColor = Color.FromArgb(102, 51, 153);
+            btnMember.Location = new Point(85, 298);
+            btnMember.Name = "btnMember";
+            btnMember.Size = new Size(100, 35);
+            btnMember.TabIndex = 8;
+            btnMember.Text = "Member";
+            btnMember.UseVisualStyleBackColor = false;
+            btnMember.FlatStyle = FlatStyle.Flat;
+            btnMember.FlatAppearance.BorderColor = Color.FromArgb(102, 51, 153);
+            btnMember.FlatAppearance.BorderSize = 2;
+
+            // btnAdmin
+            btnAdmin.BackColor = Color.White;
+            btnAdmin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnAdmin.ForeColor = Color.FromArgb(102, 51, 153);
+            btnAdmin.Location = new Point(208, 298);
+            btnAdmin.Name = "btnAdmin";
+            btnAdmin.Size = new Size(100, 35);
+            btnAdmin.TabIndex = 9;
+            btnAdmin.Text = "Admin";
+            btnAdmin.UseVisualStyleBackColor = false;
+            btnAdmin.FlatStyle = FlatStyle.Flat;
+            btnAdmin.FlatAppearance.BorderColor = Color.FromArgb(102, 51, 153);
+            btnAdmin.FlatAppearance.BorderSize = 2;
+
+            // btnSignIn
+            btnSignIn.BackColor = Color.FromArgb(102, 51, 153);
+            btnSignIn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnSignIn.ForeColor = Color.White;
+            btnSignIn.Location = new Point(28, 355);
+            btnSignIn.Name = "btnSignIn";
+            btnSignIn.Size = new Size(337, 45);
+            btnSignIn.TabIndex = 10;
+            btnSignIn.Text = "Sign In";
+            btnSignIn.UseVisualStyleBackColor = false;
+            btnSignIn.FlatStyle = FlatStyle.Flat;
+
+            // Form1
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            ClientSize = new Size(393, 450);
+            Controls.Add(pictureBoxLogo);
+            Controls.Add(lblGymTitle);
+            Controls.Add(lblSubtitle);
+            Controls.Add(lblEmail);
+            Controls.Add(txtEmail);
+            Controls.Add(lblPassword);
+            Controls.Add(txtPassword);
+            Controls.Add(lblLoginAs);
+            Controls.Add(btnMember);
+            Controls.Add(btnAdmin);
+            Controls.Add(btnSignIn);
+            Name = "Form1";
+            Text = "Gym Management System - Login";
+            StartPosition = FormStartPosition.CenterScreen;
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+    }
+}
