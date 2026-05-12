@@ -11,7 +11,7 @@ namespace Gym_Management_System
 {
     public partial class Form7 : Form
     {
-        private DataTable membersData;
+        private DataTable? membersData;
 
         public Form7()
         {
@@ -61,7 +61,7 @@ namespace Gym_Management_System
                     var statusCell = row.Cells["colStatus"];
                     if (statusCell.Value != null)
                     {
-                        string status = statusCell.Value.ToString();
+                        string? status = statusCell.Value.ToString();
                         if (status == "Active")
                         {
                             statusCell.Style.BackColor = Color.FromArgb(200, 255, 200);
@@ -78,7 +78,7 @@ namespace Gym_Management_System
                     var planCell = row.Cells["colPlan"];
                     if (planCell.Value != null)
                     {
-                        string plan = planCell.Value.ToString();
+                        string? plan = planCell.Value.ToString();
                         if (plan == "Premium")
                         {
                             planCell.Style.BackColor = Color.FromArgb(230, 200, 255);
@@ -146,10 +146,10 @@ namespace Gym_Management_System
                     return;
 
                 // Check if delete button (Actions column) was clicked
-                if (e.ColumnIndex == dgvMembers.Columns["colActions"].Index)
+                if (e.ColumnIndex == dgvMembers.Columns["colActions"]?.Index)
                 {
                     var row = dgvMembers.Rows[e.RowIndex];
-                    string memberName = row.Cells["colName"].Value.ToString();
+                    string memberName = row.Cells["colName"].Value?.ToString() ?? "Unknown";
 
                     DialogResult result = MessageBox.Show(
                         $"Are you sure you want to delete {memberName}?",
@@ -160,7 +160,7 @@ namespace Gym_Management_System
 
                     if (result == DialogResult.Yes)
                     {
-                        object memberId = row.Cells["MemberId"].Value;
+                        object? memberId = row.Cells["MemberId"].Value;
                         if (memberId != null)
                         {
                             string deleteQuery = $"DELETE FROM Members WHERE MemberId = {memberId}";
@@ -188,6 +188,14 @@ namespace Gym_Management_System
                 // Refresh the members list
                 LoadMembers();
             }
+        }
+
+        private void BtnManagePayments_Click(object sender, EventArgs e)
+        {
+            // Open payment management form
+            PaymentManagementForm paymentForm = new PaymentManagementForm();
+            paymentForm.Show();
+            this.Hide();
         }
 
         private void BtnBack_Click(object sender, EventArgs e)

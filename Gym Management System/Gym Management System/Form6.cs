@@ -20,6 +20,7 @@ namespace Gym_Management_System
         {
             LoadDashboardData();
             LoadRecentMembers();
+            LoadPaymentHistory();
         }
 
         private void LoadDashboardData()
@@ -83,11 +84,94 @@ namespace Gym_Management_System
             }
         }
 
+        private void LoadPaymentHistory()
+        {
+            try
+            {
+                // Clear existing rows and columns
+                dgvPaymentHistory.Rows.Clear();
+                dgvPaymentHistory.Columns.Clear();
+
+                // Add columns
+                dgvPaymentHistory.Columns.Add("MemberId", "Member ID");
+                dgvPaymentHistory.Columns.Add("Amount", "Amount");
+                dgvPaymentHistory.Columns.Add("PaymentMethod", "Payment Method");
+                dgvPaymentHistory.Columns.Add("PaymentStatus", "Status");
+                dgvPaymentHistory.Columns.Add("PaymentDate", "Payment Date");
+                dgvPaymentHistory.Columns.Add("Description", "Description");
+
+                // Set column widths
+                dgvPaymentHistory.Columns[0].Width = 100;
+                dgvPaymentHistory.Columns[1].Width = 100;
+                dgvPaymentHistory.Columns[2].Width = 120;
+                dgvPaymentHistory.Columns[3].Width = 100;
+                dgvPaymentHistory.Columns[4].Width = 150;
+                dgvPaymentHistory.Columns[5].Width = 230;
+
+                // Load payment history from database
+                string query = @"
+                    SELECT 
+                        p.MemberId,
+                        CAST(p.Amount AS TEXT) as Amount,
+                        p.PaymentMethod,
+                        p.PaymentStatus,
+                        p.PaymentDate,
+                        p.Description
+                    FROM Payments p
+                    ORDER BY p.PaymentDate DESC
+                    LIMIT 50
+                ";
+
+                DataTable paymentData = DatabaseManager.ExecuteQuery(query);
+
+                if (paymentData != null && paymentData.Rows.Count > 0)
+                {
+                    foreach (DataRow row in paymentData.Rows)
+                    {
+                        dgvPaymentHistory.Rows.Add(
+                            row["MemberId"].ToString(),
+                            "$" + Convert.ToDecimal(row["Amount"]).ToString("F2"),
+                            row["PaymentMethod"].ToString(),
+                            row["PaymentStatus"].ToString(),
+                            Convert.ToDateTime(row["PaymentDate"]).ToString("MM/dd/yyyy HH:mm"),
+                            row["Description"].ToString()
+                        );
+                    }
+
+                    // Style alternating rows
+                    for (int i = 0; i < dgvPaymentHistory.Rows.Count; i++)
+                    {
+                        if (i % 2 == 0)
+                        {
+                            dgvPaymentHistory.Rows[i].DefaultCellStyle.BackColor = Color.FromArgb(242, 242, 242);
+                        }
+                    }
+                }
+                else
+                {
+                    // Show message if no payments found
+                    MessageBox.Show("No payment history found.", "Payment History", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading payment history: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void BtnMembers_Click(object sender, EventArgs e)
         {
             // Navigate to Members management form
             Form7 form7 = new Form7();
             form7.Show();
+            this.Hide();
+        }
+
+        private void BtnPayments_Click(object sender, EventArgs e)
+        {
+            // Navigate to Payment Management form
+            PaymentManagementForm paymentForm = new PaymentManagementForm();
+            paymentForm.Show();
             this.Hide();
         }
 

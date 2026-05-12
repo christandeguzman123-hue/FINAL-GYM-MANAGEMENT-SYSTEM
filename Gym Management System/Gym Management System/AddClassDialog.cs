@@ -45,10 +45,18 @@ namespace Gym_Management_System
                     return;
                 }
 
+                // Parse schedule date and time into a valid DateTime format
+                string scheduleDateTime = ConvertScheduleToDateTime(txtSchedule.Text, txtTime.Text);
+                if (scheduleDateTime == null)
+                {
+                    MessageBox.Show("Invalid schedule date or time format. Please use valid day and time.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 // Insert class into database
                 string query = $@"
                     INSERT INTO Classes (ClassName, InstructorName, ScheduleDate, Duration, MaxCapacity, CurrentEnrollment, Description)
-                    VALUES ('{EscapeQuotes(txtClassName.Text)}', '{EscapeQuotes(txtInstructor.Text)}', '{EscapeQuotes(txtSchedule.Text + " " + txtTime.Text)}', {duration}, {capacity}, 0, 'Class created')
+                    VALUES ('{EscapeQuotes(txtClassName.Text)}', '{EscapeQuotes(txtInstructor.Text)}', '{scheduleDateTime}', {duration}, {capacity}, 0, 'Class created')
                 ";
 
                 if (DatabaseManager.ExecuteNonQuery(query))
@@ -77,6 +85,49 @@ namespace Gym_Management_System
         private string EscapeQuotes(string input)
         {
             return input.Replace("'", "''");
+        }
+
+        private string? ConvertScheduleToDateTime(string dayOfWeek, string timeString)
+        {
+            try
+            {
+                // Map day names to DayOfWeek
+                dayOfWeek = dayOfWeek.Trim().ToUpper();
+                DayOfWeek targetDay = dayOfWeek switch
+                {
+                    "MON" or "MONDAY" => DayOfWeek.Monday,
+                    "TUE" or "TUESDAY" => DayOfWeek.Tuesday,
+                    "WED" or "WEDNESDAY" => DayOfWeek.Wednesday,
+                    "THU" or "THURSDAY" => DayOfWeek.Thursday,
+                    "FRI" or "FRIDAY" => DayOfWeek.Friday,
+                    "SAT" or "SATURDAY" => DayOfWeek.Saturday,
+                    "SUN" or "SUNDAY" => DayOfWeek.Sunday,
+                    _ => throw new ArgumentException("Invalid day of week")
+                };
+
+                // Parse the time string (e.g., "8:00PM", "14:30", etc.)
+                if (!DateTime.TryParse(timeString, out DateTime parsedTime))
+                {
+                    return null;
+                }
+
+                // Find the next occurrence of the target day
+                DateTime now = DateTime.Now;
+                DateTime dateTime = now.Date;
+                int daysToAdd = ((int)targetDay - (int)now.DayOfWeek + 7) % 7;
+                if (daysToAdd == 0 && dateTime.TimeOfDay > parsedTime.TimeOfDay)
+                {
+                    daysToAdd = 7;
+                }
+                dateTime = dateTime.AddDays(daysToAdd).Add(parsedTime.TimeOfDay);
+
+                // Return in SQLite DateTime format (yyyy-MM-dd HH:mm:ss)
+                return dateTime.ToString("yyyy-MM-dd HH:mm:ss");
+            }
+            catch
+            {
+                return null;
+            }
         }
     }
 }

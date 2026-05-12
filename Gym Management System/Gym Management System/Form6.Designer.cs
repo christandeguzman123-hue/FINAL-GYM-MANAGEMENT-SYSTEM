@@ -11,6 +11,7 @@
         private Label lblGymAdmin;
         private Button btnDashboard;
         private Button btnMembers;
+        private Button btnPayments;
         private Button btnClasses;
         private Button btnLogout;
         private Label lblDashboardTitle;
@@ -33,6 +34,9 @@
         private Label lblRecentMembersTitle;
         private Panel pnlRecentMembers;
         private DataGridView dgvRecentMembers;
+        private Label lblPaymentHistoryTitle;
+        private Panel pnlPaymentHistory;
+        private DataGridView dgvPaymentHistory;
 
         /// <summary>
         /// Clean up any resources being used.
@@ -63,6 +67,7 @@
             lblGymAdmin = new Label();
             btnDashboard = new Button();
             btnMembers = new Button();
+            btnPayments = new Button();
             btnClasses = new Button();
             btnLogout = new Button();
             lblDashboardTitle = new Label();
@@ -85,19 +90,25 @@
             lblRecentMembersTitle = new Label();
             pnlRecentMembers = new Panel();
             dgvRecentMembers = new DataGridView();
+            lblPaymentHistoryTitle = new Label();
+            pnlPaymentHistory = new Panel();
+            dgvPaymentHistory = new DataGridView();
             pnlSidebar.SuspendLayout();
             pnlTotalMembers.SuspendLayout();
             pnlActiveClasses.SuspendLayout();
             pnlMonthlyRevenue.SuspendLayout();
             pnlGrowth.SuspendLayout();
             pnlRecentMembers.SuspendLayout();
+            pnlPaymentHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvRecentMembers).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPaymentHistory).BeginInit();
             SuspendLayout();
             // 
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(72, 52, 143);
             pnlSidebar.Controls.Add(btnLogout);
+            pnlSidebar.Controls.Add(btnPayments);
             pnlSidebar.Controls.Add(btnClasses);
             pnlSidebar.Controls.Add(btnMembers);
             pnlSidebar.Controls.Add(btnDashboard);
@@ -151,7 +162,24 @@
             btnMembers.TextAlign = ContentAlignment.MiddleLeft;
             btnMembers.UseVisualStyleBackColor = false;
             btnMembers.Click += BtnMembers_Click;
+            // Payments
             // 
+            btnPayments.BackColor = Color.Transparent;
+            btnPayments.Cursor = Cursors.Hand;
+            btnPayments.FlatAppearance.BorderSize = 0;
+            btnPayments.FlatStyle = FlatStyle.Flat;
+            btnPayments.Font = new Font("Segoe UI", 10F);
+            btnPayments.ForeColor = Color.White;
+            btnPayments.Location = new Point(12,2321);
+            btnPayments.Name = "btnPayments";
+            btnPayments.Size = new Size(149, 45);
+            btnPayments.TabIndex = 5;
+            btnPayments.Text = "💳 Payments";
+            btnPayments.TextAlign = ContentAlignment.MiddleLeft;
+            btnPayments.UseVisualStyleBackColor = false;
+            btnPayments.Click += BtnPayments_Click;
+            // 
+            // btn
             // btnClasses
             // 
             btnClasses.BackColor = Color.Transparent;
@@ -397,7 +425,7 @@
             pnlRecentMembers.BackColor = Color.White;
             pnlRecentMembers.BorderStyle = BorderStyle.FixedSingle;
             pnlRecentMembers.Controls.Add(dgvRecentMembers);
-            pnlRecentMembers.Location = new Point(194, 265);
+            pnlRecentMembers.Location = new Point(210, 265);
             pnlRecentMembers.Name = "pnlRecentMembers";
             pnlRecentMembers.Size = new Size(920, 315);
             pnlRecentMembers.TabIndex = 7;
@@ -437,11 +465,55 @@
             dgvRecentMembers.Size = new Size(918, 313);
             dgvRecentMembers.TabIndex = 0;
             // 
+            // lblPaymentHistoryTitle
+            // 
+            lblPaymentHistoryTitle.AutoSize = true;
+            lblPaymentHistoryTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblPaymentHistoryTitle.ForeColor = Color.FromArgb(50, 50, 50);
+            lblPaymentHistoryTitle.Location = new Point(210, 227);
+            lblPaymentHistoryTitle.Name = "lblPaymentHistoryTitle";
+            lblPaymentHistoryTitle.Size = new Size(136, 25);
+            lblPaymentHistoryTitle.TabIndex = 8;
+            lblPaymentHistoryTitle.Text = "Payment History";
+            lblPaymentHistoryTitle.Visible = false;
+            // 
+            // pnlPaymentHistory
+            // 
+            pnlPaymentHistory.BackColor = Color.White;
+            pnlPaymentHistory.BorderStyle = BorderStyle.FixedSingle;
+            pnlPaymentHistory.Controls.Add(dgvPaymentHistory);
+            pnlPaymentHistory.Location = new Point(210, 265);
+            pnlPaymentHistory.Name = "pnlPaymentHistory";
+            pnlPaymentHistory.Size = new Size(920, 315);
+            pnlPaymentHistory.TabIndex = 9;
+            pnlPaymentHistory.Visible = false;
+            // 
+            // dgvPaymentHistory
+            // 
+            dgvPaymentHistory.AllowUserToAddRows = false;
+            dgvPaymentHistory.AllowUserToDeleteRows = false;
+            dgvPaymentHistory.AllowUserToResizeRows = false;
+            dgvPaymentHistory.BackgroundColor = Color.White;
+            dgvPaymentHistory.BorderStyle = BorderStyle.None;
+            dgvPaymentHistory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPaymentHistory.DefaultCellStyle = dataGridViewCellStyle1;
+            dgvPaymentHistory.Dock = DockStyle.Fill;
+            dgvPaymentHistory.Location = new Point(0, 0);
+            dgvPaymentHistory.Name = "dgvPaymentHistory";
+            dgvPaymentHistory.ReadOnly = true;
+            dgvPaymentHistory.RowHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvPaymentHistory.RowHeadersVisible = false;
+            dgvPaymentHistory.RowsDefaultCellStyle = dataGridViewCellStyle3;
+            dgvPaymentHistory.Size = new Size(918, 313);
+            dgvPaymentHistory.TabIndex = 0;
+            // 
             // Form6
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1126, 603);
+            Controls.Add(pnlPaymentHistory);
+            Controls.Add(lblPaymentHistoryTitle);
             Controls.Add(pnlRecentMembers);
             Controls.Add(lblRecentMembersTitle);
             Controls.Add(pnlGrowth);
@@ -464,7 +536,9 @@
             pnlGrowth.ResumeLayout(false);
             pnlGrowth.PerformLayout();
             pnlRecentMembers.ResumeLayout(false);
+            pnlPaymentHistory.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvRecentMembers).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPaymentHistory).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

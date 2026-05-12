@@ -11,6 +11,7 @@
         private TextBox txtSearchMembers;
         private Label lblSearchIcon;
         private Button btnAddMember;
+        private Button btnManagePayments;
         private Button btnBack;
         private DataGridView dgvMembers;
         private DataGridViewTextBoxColumn colName;
@@ -48,6 +49,7 @@
             txtSearchMembers = new TextBox();
             lblSearchIcon = new Label();
             btnAddMember = new Button();
+            btnManagePayments = new Button();
             btnBack = new Button();
             dgvMembers = new DataGridView();
             colName = new DataGridViewTextBoxColumn();
@@ -78,13 +80,29 @@
             btnAddMember.FlatStyle = FlatStyle.Flat;
             btnAddMember.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnAddMember.ForeColor = Color.White;
-            btnAddMember.Location = new Point(831, 20);
+            btnAddMember.Location = new Point(697, 20);
             btnAddMember.Name = "btnAddMember";
             btnAddMember.Size = new Size(130, 40);
             btnAddMember.TabIndex = 1;
             btnAddMember.Text = "+ Add Member";
             btnAddMember.UseVisualStyleBackColor = false;
             btnAddMember.Click += BtnAddMember_Click;
+            // 
+            // btnManagePayments
+            // 
+            btnManagePayments.BackColor = Color.FromArgb(0, 150, 136);
+            btnManagePayments.Cursor = Cursors.Hand;
+            btnManagePayments.FlatAppearance.BorderSize = 0;
+            btnManagePayments.FlatStyle = FlatStyle.Flat;
+            btnManagePayments.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnManagePayments.ForeColor = Color.White;
+            btnManagePayments.Location = new Point(831, 20);
+            btnManagePayments.Name = "btnManagePayments";
+            btnManagePayments.Size = new Size(140, 40);
+            btnManagePayments.TabIndex = 7;
+            btnManagePayments.Text = "💳 Payments";
+            btnManagePayments.UseVisualStyleBackColor = false;
+            btnManagePayments.Click += BtnManagePayments_Click;
             // 
             // btnBack
             // 
@@ -216,6 +234,7 @@
             Controls.Add(lblSearchIcon);
             Controls.Add(txtSearchMembers);
             Controls.Add(btnBack);
+            Controls.Add(btnManagePayments);
             Controls.Add(btnAddMember);
             Controls.Add(lblMembersTitle);
             Name = "Form7";
