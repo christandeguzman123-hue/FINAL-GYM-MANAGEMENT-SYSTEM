@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Administrator\\Documents\\Gym Management\\Gym Management System\\Gym Management System\\Gym Management System.csproj": {}
+    "C:\\Users\\Administrator\\Documents\\FINAL MANAGEMENT\\Gym Management System\\Gym Management System\\Gym Management System.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Administrator\\Documents\\Gym Management\\Gym Management System\\Gym Management System\\Gym Management System.csproj": {
+    "C:\\Users\\Administrator\\Documents\\FINAL MANAGEMENT\\Gym Management System\\Gym Management System\\Gym Management System.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Administrator\\Documents\\Gym Management\\Gym Management System\\Gym Management System\\Gym Management System.csproj",
+        "projectUniqueName": "C:\\Users\\Administrator\\Documents\\FINAL MANAGEMENT\\Gym Management System\\Gym Management System\\Gym Management System.csproj",
         "projectName": "Gym Management System",
-        "projectPath": "C:\\Users\\Administrator\\Documents\\Gym Management\\Gym Management System\\Gym Management System\\Gym Management System.csproj",
+        "projectPath": "C:\\Users\\Administrator\\Documents\\FINAL MANAGEMENT\\Gym Management System\\Gym Management System\\Gym Management System.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Administrator\\Documents\\Gym Management\\Gym Management System\\Gym Management System\\obj\\",
+        "outputPath": "C:\\Users\\Administrator\\Documents\\FINAL MANAGEMENT\\Gym Management System\\Gym Management System\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -59,7 +59,7 @@
               "target": "Package",
               "version": "[7.3.1, )"
             },
-            "System.Data.SQLite": {
+            "System.Data.SQLite.Core": {
               "target": "Package",
               "version": "[1.0.118, )"
             }

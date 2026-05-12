@@ -47,3 +47,43 @@ C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Manage
 C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form8.resources
 C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.AddClassDialog.resources
 C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.sourcelink.json
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\Gym Management System.exe
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\Gym Management System.deps.json
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\Gym Management System.runtimeconfig.json
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\Gym Management System.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\Gym Management System.pdb
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\Newtonsoft.Json.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\NuGet.Common.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\NuGet.Configuration.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\NuGet.Frameworks.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\NuGet.Packaging.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\NuGet.Versioning.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\System.Data.SQLite.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.csproj.AssemblyReference.cache
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.AddClassDialog.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.AddPaymentMethodForm.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form1.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form2.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form3.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form4.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form5.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form6.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form7.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form8.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Properties.Resources.resources
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.csproj.GenerateResource.cache
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.AssemblyInfoInputs.cache
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.AssemblyInfo.cs
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.sourcelink.json
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Mana.345D8516.Up2Date
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\refint\Gym Management System.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.pdb
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.genruntimeconfig.cache
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\ref\Gym Management System.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\runtimes\linux-x64\native\SQLite.Interop.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\runtimes\osx-x64\native\SQLite.Interop.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\runtimes\win-x64\native\SQLite.Interop.dll
+C:\Users\Administrator\Documents\FINAL MANAGEMENT\Gym Management System\Gym Management System\bin\Debug\net10.0-windows\runtimes\win-x86\native\SQLite.Interop.dll
