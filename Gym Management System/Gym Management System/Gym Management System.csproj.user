@@ -4,6 +4,9 @@
     <Compile Update="AddClassDialog.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="AddMemberDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="AddPaymentMethodForm.cs">
       <SubType>Form</SubType>
     </Compile>

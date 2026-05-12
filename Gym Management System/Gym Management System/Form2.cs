@@ -180,6 +180,8 @@ namespace Gym_Management_System
             }
         }
 
+        private Dictionary<string, bool> classBookingStatus = new Dictionary<string, bool>();
+
         private void ShowBookClassSection()
         {
             // Hide dashboard elements
@@ -321,24 +323,54 @@ namespace Gym_Management_System
             btnBook.FlatAppearance.BorderSize = 0;
             btnBook.Cursor = Cursors.Hand;
 
-            if (spots == 0)
+            // Check if class is booked by this member
+            bool isBooked = classBookingStatus.ContainsKey(className) && classBookingStatus[className];
+
+            if (spots == 0 && !isBooked)
             {
                 btnBook.Text = "Class Full";
                 btnBook.BackColor = Color.FromArgb(220, 220, 220);
                 btnBook.ForeColor = Color.FromArgb(100, 100, 100);
                 btnBook.Enabled = false;
             }
+            else if (isBooked)
+            {
+                btnBook.Text = "Cancel Booking";
+                btnBook.BackColor = Color.FromArgb(255, 200, 200);
+                btnBook.ForeColor = Color.FromArgb(200, 0, 0);
+                btnBook.Click += (s, e) => CancelBooking(className);
+            }
             else
             {
                 btnBook.Text = "Book Class";
                 btnBook.BackColor = headerColor;
                 btnBook.ForeColor = Color.White;
-                btnBook.Click += (s, e) => MessageBox.Show($"Booked {className}!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                btnBook.Click += (s, e) => BookClass(className, instructor);
             }
 
             pnlCard.Controls.Add(btnBook);
 
             return pnlCard;
+        }
+
+        private void BookClass(string className, string instructor)
+        {
+            if (MessageBox.Show($"Book {className} with {instructor}?", "Confirm Booking", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                classBookingStatus[className] = true;
+                MessageBox.Show($"Successfully booked {className}!", "Booking Confirmed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ShowBookClassSection();
+            }
+        }
+
+        private void CancelBooking(string className)
+        {
+            if (MessageBox.Show($"Cancel booking for {className}?", "Confirm Cancellation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                classBookingStatus[className] = false;
+                MessageBox.Show($"Booking for {className} has been cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ShowBookClassSection();
+            }
         }
     }
 }

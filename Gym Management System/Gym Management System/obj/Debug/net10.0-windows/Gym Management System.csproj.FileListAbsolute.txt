@@ -46,3 +46,4 @@ C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Manage
 C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form7.resources
 C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.Form8.resources
 C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym_Management_System.AddClassDialog.resources
+C:\Users\Administrator\Documents\Gym Management\Gym Management System\Gym Management System\obj\Debug\net10.0-windows\Gym Management System.sourcelink.json

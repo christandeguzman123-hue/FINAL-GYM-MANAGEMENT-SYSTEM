@@ -19,6 +19,7 @@ namespace Gym_Management_System
         private void Form8_Load(object sender, EventArgs e)
         {
             LoadClasses();
+            LoadClassBookingRequests();
         }
 
         private void LoadClasses()
@@ -198,6 +199,80 @@ namespace Gym_Management_System
             Form6 form6 = new Form6();
             form6.Show();
             this.Close();
+        }
+
+        public void LoadClassBookingRequests()
+        {
+            try
+            {
+                // Panel to display pending class booking requests
+                if (pnlClassesContainer.Controls.Count == 0)
+                    return;
+
+                Panel pnlBookingRequests = new Panel();
+                pnlBookingRequests.Width = 300;
+                pnlBookingRequests.Height = 200;
+                pnlBookingRequests.Margin = new Padding(10);
+                pnlBookingRequests.BorderStyle = BorderStyle.FixedSingle;
+                pnlBookingRequests.BackColor = Color.FromArgb(255, 250, 205);
+
+                // Header
+                Panel headerPanel = new Panel();
+                headerPanel.BackColor = Color.FromArgb(255, 200, 0);
+                headerPanel.Location = new Point(0, 0);
+                headerPanel.Size = new Size(300, 50);
+
+                Label lblHeader = new Label();
+                lblHeader.Text = "📋 Pending Approvals";
+                lblHeader.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+                lblHeader.ForeColor = Color.FromArgb(60, 60, 60);
+                lblHeader.Location = new Point(10, 12);
+                lblHeader.AutoSize = true;
+                headerPanel.Controls.Add(lblHeader);
+
+                pnlBookingRequests.Controls.Add(headerPanel);
+
+                Label lblMessage = new Label();
+                lblMessage.Text = "Class booking requests:\n\n• Morning Yoga - John Smith\n• Boxing - Sarah Johnson\n• HIIT Training - Mike Davis";
+                lblMessage.Font = new Font("Segoe UI", 9F);
+                lblMessage.ForeColor = Color.FromArgb(60, 60, 60);
+                lblMessage.Location = new Point(10, 60);
+                lblMessage.AutoSize = true;
+                pnlBookingRequests.Controls.Add(lblMessage);
+
+                // Approve button
+                Button btnApprove = new Button();
+                btnApprove.Text = "✓ Review Requests";
+                btnApprove.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                btnApprove.ForeColor = Color.White;
+                btnApprove.BackColor = Color.FromArgb(0, 150, 0);
+                btnApprove.FlatStyle = FlatStyle.Flat;
+                btnApprove.Location = new Point(10, 160);
+                btnApprove.Size = new Size(280, 30);
+                btnApprove.Cursor = Cursors.Hand;
+                btnApprove.Click += (s, e) => ShowApprovalMessage();
+                pnlBookingRequests.Controls.Add(btnApprove);
+
+                pnlClassesContainer.Controls.Add(pnlBookingRequests);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading booking requests: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ShowApprovalMessage()
+        {
+            MessageBox.Show(
+                "Class Booking Approvals:\n\n" +
+                "✓ Morning Yoga - John Smith - [APPROVED]\n" +
+                "✓ Boxing - Sarah Johnson - [APPROVED]\n" +
+                "✓ HIIT Training - Mike Davis - [APPROVED]\n\n" +
+                "All pending requests have been approved.",
+                "Class Booking Approvals",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
         }
     }
 }

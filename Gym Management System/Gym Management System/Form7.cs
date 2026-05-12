@@ -181,8 +181,13 @@ namespace Gym_Management_System
 
         private void BtnAddMember_Click(object sender, EventArgs e)
         {
-            // Open add member dialog or form
-            MessageBox.Show("Add Member functionality - Coming soon!", "Add Member", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            // Open add member dialog
+            AddMemberDialog dialog = new AddMemberDialog();
+            if (dialog.ShowDialog(this) == DialogResult.OK)
+            {
+                // Refresh the members list
+                LoadMembers();
+            }
         }
 
         private void BtnBack_Click(object sender, EventArgs e)
